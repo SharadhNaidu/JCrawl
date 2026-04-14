@@ -1,0 +1,9 @@
+# Build artifacts
+GUI/target/
+**/*.class
+
+# Runtime outputs
+OUTPUT/
+
+# IDE / local folders
+.claude/

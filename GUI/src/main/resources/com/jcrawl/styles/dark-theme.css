@@ -1,0 +1,333 @@
+/* ============================================================
+   JCrawl Mission-Control Theme
+   Inspired by monochrome operations consoles
+   Palette: black, white, blue
+   ============================================================ */
+
+.root {
+    -fx-background-color: #ffffff;
+    -fx-font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+    -fx-font-size: 14px;
+    -fx-text-fill: #000000;
+}
+
+.mono {
+    -fx-font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+}
+
+.label {
+    -fx-text-fill: #000000;
+}
+
+.label.text-secondary,
+.label.text-muted {
+    -fx-text-fill: #000000;
+    -fx-opacity: 0.8;
+}
+
+.label.text-accent {
+    -fx-text-fill: #000000;
+}
+
+.content-area {
+    -fx-background-color: #ffffff;
+    -fx-padding: 12;
+}
+
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+}
+
+.nav-item {
+    -fx-padding: 10 12 10 12;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-background-color: #ffffff;
+}
+
+.nav-item:hover {
+    -fx-background-color: #ffffff;
+}
+
+.nav-item.active {
+    -fx-background-color: #000000;
+    -fx-border-color: #000000;
+}
+
+.nav-item .nav-icon,
+.nav-item .nav-label {
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+
+.nav-item.active .nav-icon,
+.nav-item.active .nav-label {
+    -fx-text-fill: #ffffff;
+}
+
+.card,
+.stat-card,
+.setup-card,
+.table-view,
+.tree-view,
+.log-table,
+.url-bar,
+.url-input,
+.setup-url-input,
+.settings-scroll,
+.settings-scroll > .viewport,
+.text-field,
+.text-area,
+.text-area .content,
+.search-field,
+.combo-box,
+.spinner,
+.context-menu,
+.tab-pane,
+.tab-pane .tab-header-background,
+.tab-pane .tab-content-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-text-fill: #000000;
+}
+
+.button,
+.toggle-button,
+.filter-toggle,
+.icon-btn,
+.menu-item,
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 14 8 14;
+}
+
+.button:hover,
+.toggle-button:hover,
+.filter-toggle:hover,
+.icon-btn:hover,
+.menu-item:hover,
+.table-row-cell:hover,
+.tree-cell:hover,
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #ffffff;
+}
+
+.button.primary,
+.button.danger,
+.toggle-button:selected,
+.filter-toggle:selected,
+.setup-start-btn {
+    -fx-background-color: #000000;
+    -fx-border-color: #000000;
+    -fx-text-fill: #ffffff;
+}
+
+.button:focused,
+.button:pressed,
+.toggle-button:focused,
+.filter-toggle:focused,
+.text-field:focused,
+.search-field:focused,
+.combo-box:focused,
+.url-input:focused,
+.setup-url-input:focused,
+.tree-view:focused,
+.table-view:focused {
+    -fx-border-color: #000000;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 5, 0, 0, 0);
+}
+
+.text-field,
+.search-field,
+.setup-url-input,
+.url-input,
+.text-area,
+.combo-box,
+.combo-box .list-cell {
+    -fx-prompt-text-fill: #000000;
+    -fx-highlight-fill: #000000;
+    -fx-highlight-text-fill: #ffffff;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport,
+.scroll-bar,
+.scroll-bar .track,
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #000000;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar .thumb:hover,
+.scroll-bar .thumb:pressed {
+    -fx-background-color: #000000;
+}
+
+.table-view .column-header,
+.table-view .column-header-background,
+.table-view .filler,
+.log-table .column-header,
+.log-table .column-header-background,
+.tab-pane .tab-header-background {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+}
+
+.table-view .column-header .label,
+.log-table .column-header .label,
+.tab .tab-label {
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell,
+.tree-cell,
+.table-cell,
+.combo-box-popup .list-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+    -fx-border-color: rgba(0, 0, 0, 0.20);
+}
+
+.table-row-cell:selected,
+.combo-box-popup .list-cell:selected,
+.menu-item:focused,
+.tab:selected {
+    -fx-background-color: #000000;
+}
+
+.tree-cell:selected {
+    -fx-background-color: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+}
+
+.tree-cell:empty:selected {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:selected .text,
+.tab:selected .tab-label,
+.menu-item:focused .label,
+.combo-box-popup .list-cell:selected {
+    -fx-fill: #ffffff;
+    -fx-text-fill: #ffffff;
+}
+
+.tree-cell:selected .text,
+.tree-cell:selected .label {
+    -fx-fill: #ffffff;
+    -fx-text-fill: #ffffff;
+}
+
+.tree-view .tree-disclosure-node .arrow,
+.combo-box .arrow,
+.spinner .increment-arrow-button .increment-arrow,
+.spinner .decrement-arrow-button .decrement-arrow {
+    -fx-background-color: #000000;
+}
+
+.slider .track {
+    -fx-background-color: #000000;
+    -fx-background-radius: 0;
+}
+
+.slider .thumb {
+    -fx-background-color: #000000;
+    -fx-background-radius: 0;
+}
+
+.check-box,
+.setting-label,
+.settings-section-header,
+.section-header,
+.slider-value,
+.stat-card .stat-label,
+.validation-msg,
+.recent-url-item {
+    -fx-text-fill: #000000;
+}
+
+.check-box .box,
+.toggle-switch .box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+}
+
+.check-box:selected .box,
+.toggle-switch:selected .box {
+    -fx-background-color: #000000;
+    -fx-border-color: #000000;
+}
+
+.check-box:selected .mark,
+.toggle-switch:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+.toggle-switch .mark {
+    -fx-background-color: #000000;
+}
+
+.status-badge,
+.status-badge.crawling,
+.status-badge.paused,
+.status-badge.error,
+.status-badge.idle,
+.status-badge.done,
+.log-success,
+.log-error,
+.log-warning,
+.log-info,
+.log-redirect,
+.log-retry {
+    -fx-text-fill: #000000;
+}
+
+.status-badge {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+}
+
+.recent-url-item {
+    -fx-padding: 4 6 4 6;
+}
+
+.recent-url-item:hover {
+    -fx-background-color: #ffffff;
+}
+
+.separator .line {
+    -fx-border-color: #000000;
+}
+
+.tooltip {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+}
