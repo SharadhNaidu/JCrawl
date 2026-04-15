@@ -3,6 +3,7 @@ package jcrawl;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.nio.charset.Charset;
 
 public class JCrawl {
 
@@ -18,6 +19,22 @@ public class JCrawl {
     static final String MAGENTA = "\033[35m";
     static final String CYAN = "\033[36m";
     static final String WHITE = "\033[37m";
+
+    static final boolean ASCII_UI = detectAsciiUi();
+    static final String BOX_H  = ASCII_UI ? "-" : "\u2550";
+    static final String BOX_V  = ASCII_UI ? "|" : "\u2551";
+    static final String BOX_TL = ASCII_UI ? "+" : "\u2554";
+    static final String BOX_TR = ASCII_UI ? "+" : "\u2557";
+    static final String BOX_BL = ASCII_UI ? "+" : "\u255A";
+    static final String BOX_BR = ASCII_UI ? "+" : "\u255D";
+    static final String BOX_SL = ASCII_UI ? "+" : "\u2560";
+    static final String BOX_SR = ASCII_UI ? "+" : "\u2563";
+
+    static final String ICON_SUCCESS = ASCII_UI ? "OK" : "\u2713";
+    static final String ICON_ERROR = ASCII_UI ? "X" : "\u2717";
+    static final String ICON_WARN = ASCII_UI ? "~>" : "\u21BB";
+    static final String ICON_INFO = ASCII_UI ? "-" : "\u2022";
+    static final String ICON_REDIRECT = ASCII_UI ? "->" : "\u2192";
 
     public static void main(String[] args) {
         Config config = Config.parse(args);
@@ -64,14 +81,14 @@ public class JCrawl {
     static void printBanner() {
         String C = CYAN + BOLD;
         System.out.println();
-        System.out.println(C + "      \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557    \u2588\u2588\u2557\u2588\u2588\u2557     " + RESET);
+        System.out.println(C + "      \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557    \u2588\u2588\u2557\u2588\u2588\u2557     " + RESET);
         System.out.println(C + "      \u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255D\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2551    \u2588\u2588\u2551\u2588\u2588\u2551     " + RESET);
         System.out.println(C + "      \u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255D\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2551 \u2588\u2557 \u2588\u2588\u2551\u2588\u2588\u2551     " + RESET);
         System.out.println(C + " \u2588\u2588   \u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2551\u2588\u2588\u2588\u2557\u2588\u2588\u2551\u2588\u2588\u2551     " + RESET);
         System.out.println(C + " \u255A\u2588\u2588\u2588\u2588\u2588\u2554\u255D\u255A\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2551  \u2588\u2588\u2551\u2588\u2588\u2551  \u2588\u2588\u2551\u255A\u2588\u2588\u2588\u2554\u2588\u2588\u2588\u2554\u255D\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557" + RESET);
         System.out.println(C + "  \u255A\u2550\u2550\u2550\u2550\u255D  \u255A\u2550\u2550\u2550\u2550\u2550\u255D\u255A\u2550\u255D  \u255A\u2550\u255D\u255A\u2550\u255D  \u255A\u2550\u255D \u255A\u2550\u2550\u255D\u255A\u2550\u2550\u255D \u255A\u2550\u2550\u2550\u2550\u2550\u2550\u255D" + RESET);
         System.out.println(DIM + "                                          v" + VERSION
-                + " — Web Scraper" + RESET);
+            + " \u2014 Web Scraper" + RESET);
         System.out.println();
     }
 
@@ -106,5 +123,25 @@ public class JCrawl {
             return String.format("%.1f MB", bytes / (1024.0 * 1024));
         }
         return String.format("%.2f GB", bytes / (1024.0 * 1024 * 1024));
+    }
+
+    private static boolean detectAsciiUi() {
+        String forceAscii = System.getProperty("jcrawl.ascii");
+        if (forceAscii != null) {
+            return Boolean.parseBoolean(forceAscii);
+        }
+
+        String forceUnicode = System.getProperty("jcrawl.unicode");
+        if (forceUnicode != null && Boolean.parseBoolean(forceUnicode)) {
+            return false;
+        }
+
+        String os = System.getProperty("os.name", "").toLowerCase();
+        if (os.contains("win")) {
+            return true;
+        }
+
+        String charset = Charset.defaultCharset().name().toLowerCase();
+        return !charset.contains("utf");
     }
 }

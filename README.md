@@ -39,3 +39,23 @@ By default, both interfaces write crawl output under `OUTPUT/`:
 
 - GUI default: `OUTPUT/GUI/jcrawl-output`
 - TUI default: `OUTPUT/TUI/jcrawl-output`
+
+## More demo commands
+
+TUI quick demo:
+
+```bash
+java -cp OUTPUT/TUI/out jcrawl.JCrawl https://example.com --max-depth 0 --threads 2 --delay 80
+```
+
+TUI richer demo (more visible activity):
+
+```bash
+java -cp OUTPUT/TUI/out jcrawl.JCrawl https://books.toscrape.com --max-depth 1 --threads 4 --delay 120
+```
+
+GUI run command:
+
+```bash
+mvn -f GUI/pom.xml javafx:run
+```

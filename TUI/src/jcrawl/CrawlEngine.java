@@ -524,26 +524,26 @@ class CrawlEngine {
         String path = entry.url != null ? entry.url : "";
         switch (entry.level) {
             case SUCCESS:
-                System.out.println("  " + JCrawl.GREEN + "\u2713 " + path + JCrawl.RESET
+                System.out.println("  " + JCrawl.GREEN + JCrawl.ICON_SUCCESS + " " + path + JCrawl.RESET
                         + JCrawl.DIM + "  (" + entry.message + ")" + JCrawl.RESET);
                 break;
             case ERROR:
-                System.out.println("  " + JCrawl.RED + "\u2717 " + path
+                System.out.println("  " + JCrawl.RED + JCrawl.ICON_ERROR + " " + path
                         + "  (" + entry.message + ")" + JCrawl.RESET);
                 break;
             case WARN:
-                System.out.println("  " + JCrawl.YELLOW + "\u21BB " + path
+                System.out.println("  " + JCrawl.YELLOW + JCrawl.ICON_WARN + " " + path
                         + "  (" + entry.message + ")" + JCrawl.RESET);
                 break;
             case INFO:
-                System.out.println("  " + JCrawl.CYAN + "\u2022 " + entry.message + JCrawl.RESET);
+                System.out.println("  " + JCrawl.CYAN + JCrawl.ICON_INFO + " " + entry.message + JCrawl.RESET);
                 break;
             case REDIRECT:
-                System.out.println("  " + JCrawl.CYAN + "\u2192 " + path
+                System.out.println("  " + JCrawl.CYAN + JCrawl.ICON_REDIRECT + " " + path
                         + "  (" + entry.message + ")" + JCrawl.RESET);
                 break;
             case RETRY:
-                System.out.println("  " + JCrawl.YELLOW + "\u21BB " + path
+                System.out.println("  " + JCrawl.YELLOW + JCrawl.ICON_WARN + " " + path
                         + "  (" + entry.message + ")" + JCrawl.RESET);
                 break;
         }
@@ -562,11 +562,11 @@ class CrawlEngine {
         String time = formatElapsed(elapsedMs);
         String out = config.outputDir + "/" + domain + "/";
         System.out.println();
-        String bar = "\u2550".repeat(46);
-        System.out.println(JCrawl.CYAN + "  \u2554" + bar + "\u2557" + JCrawl.RESET);
-        System.out.println(JCrawl.CYAN + "  \u2551" + JCrawl.BOLD + "  CRAWL COMPLETE"
-                + JCrawl.RESET + pad("", 30) + JCrawl.CYAN + "\u2551" + JCrawl.RESET);
-        System.out.println(JCrawl.CYAN + "  \u2560" + bar + "\u2563" + JCrawl.RESET);
+        String bar = JCrawl.BOX_H.repeat(46);
+        System.out.println(JCrawl.CYAN + "  " + JCrawl.BOX_TL + bar + JCrawl.BOX_TR + JCrawl.RESET);
+        System.out.println(JCrawl.CYAN + "  " + JCrawl.BOX_V + JCrawl.BOLD + "  CRAWL COMPLETE"
+            + JCrawl.RESET + pad("", 30) + JCrawl.CYAN + JCrawl.BOX_V + JCrawl.RESET);
+        System.out.println(JCrawl.CYAN + "  " + JCrawl.BOX_SL + bar + JCrawl.BOX_SR + JCrawl.RESET);
         summaryRow("Pages downloaded:", String.valueOf(pages));
         summaryRow("Assets downloaded:", String.valueOf(assets));
         summaryRow("Files written:", String.valueOf(files));
@@ -581,12 +581,13 @@ class CrawlEngine {
         summaryRow("Threads used:", String.valueOf(threadCount));
         summaryRow("Time elapsed:", time);
         summaryRow("Output:", out);
-        System.out.println(JCrawl.CYAN + "  \u255A" + bar + "\u255D" + JCrawl.RESET);
+        System.out.println(JCrawl.CYAN + "  " + JCrawl.BOX_BL + bar + JCrawl.BOX_BR + JCrawl.RESET);
     }
 
     private void summaryRow(String label, String value) {
-        String inner = String.format("  %-22s%-24s", label, value);
-        System.out.println(JCrawl.CYAN + "  \u2551" + JCrawl.RESET + inner + JCrawl.CYAN + "\u2551" + JCrawl.RESET);
+        String compact = TuiDashboard.truncate(value == null ? "" : value, 24);
+        String inner = String.format("  %-22s%-24s", label, compact);
+        System.out.println(JCrawl.CYAN + "  " + JCrawl.BOX_V + JCrawl.RESET + inner + JCrawl.CYAN + JCrawl.BOX_V + JCrawl.RESET);
     }
 
     private static String pad(String s, int len) {

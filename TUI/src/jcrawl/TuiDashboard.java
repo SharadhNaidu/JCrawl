@@ -20,7 +20,27 @@ class TuiDashboard {
     private static final String RESTORE_CUR= CSI + "u";
     private static final String CLEAR_LINE = CSI + "2K";
 
-    private static final int WIDTH = 78;   // inner width between ║ chars
+    private static final boolean ASCII_UI = JCrawl.ASCII_UI;
+
+    private static final String BOX_H  = ASCII_UI ? "-" : "\u2550";
+    private static final String BOX_V  = ASCII_UI ? "|" : "\u2551";
+    private static final String BOX_TL = ASCII_UI ? "+" : "\u2554";
+    private static final String BOX_TR = ASCII_UI ? "+" : "\u2557";
+    private static final String BOX_BL = ASCII_UI ? "+" : "\u255A";
+    private static final String BOX_BR = ASCII_UI ? "+" : "\u255D";
+    private static final String BOX_SL = ASCII_UI ? "+" : "\u2560";
+    private static final String BOX_SR = ASCII_UI ? "+" : "\u2563";
+
+    private static final String STATUS_DOT    = ASCII_UI ? "*" : "\u25CF";
+    private static final String BAR_FILLED    = ASCII_UI ? "#" : "\u2588";
+    private static final String BAR_EMPTY     = ASCII_UI ? "." : "\u2591";
+    private static final String ICON_SUCCESS  = ASCII_UI ? "OK " : "\u2713 ";
+    private static final String ICON_ERROR    = ASCII_UI ? "X  " : "\u2717 ";
+    private static final String ICON_WARN     = ASCII_UI ? "~> " : "\u21BB ";
+    private static final String ICON_INFO     = ASCII_UI ? "-  " : "\u2022 ";
+    private static final String ICON_REDIRECT = ASCII_UI ? "-> " : "\u2192 ";
+
+    private static final int WIDTH = 78;   // inner width between vertical borders
     private static final int LOG_LINES = 12;
     private static final int REFRESH_MS = 250;
 
@@ -72,8 +92,6 @@ class TuiDashboard {
         // Final render
         render();
         out.print(SHOW_CUR);
-        // Move cursor below the dashboard
-        out.print(CSI + "999;1H");
         out.println();
         out.flush();
     }
@@ -122,13 +140,17 @@ class TuiDashboard {
         sb.append(HOME);
 
         // Top border
-        sb.append(JCrawl.CYAN).append("  \u2554").append("\u2550".repeat(WIDTH)).append("\u2557").append(JCrawl.RESET).append('\n');
+        sb.append(JCrawl.CYAN).append("  ").append(BOX_TL).append(BOX_H.repeat(WIDTH)).append(BOX_TR).append(JCrawl.RESET).append('\n');
 
-        // Banner (compact 3-line version for TUI)
-        String C = JCrawl.CYAN + JCrawl.BOLD;
-        row(sb, C + "   \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557    \u2588\u2588\u2557\u2588\u2588\u2557" + JCrawl.RESET);
-        row(sb, C + "   \u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255D\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2551 \u2588\u2557 \u2588\u2588\u2551\u2588\u2588\u2551     " + JCrawl.DIM + "v" + JCrawl.VERSION + JCrawl.RESET);
-        row(sb, C + "    \u255A\u2550\u255D \u255A\u2550\u2550\u2550\u2550\u2550\u255D\u255A\u2550\u255D  \u255A\u2550\u255D\u255A\u2550\u255D  \u255A\u2550\u255D \u255A\u2550\u2550\u255D\u255A\u2550\u2550\u255D \u255A\u2550\u2550\u2550\u2550\u2550\u2550\u255D" + JCrawl.RESET);
+        // Banner
+        if (ASCII_UI) {
+            row(sb, JCrawl.CYAN + JCrawl.BOLD + "  JCrawl " + JCrawl.RESET + JCrawl.DIM + "v" + JCrawl.VERSION + JCrawl.RESET);
+        } else {
+            String C = JCrawl.CYAN + JCrawl.BOLD;
+            row(sb, C + "   \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557    \u2588\u2588\u2557\u2588\u2588\u2557" + JCrawl.RESET);
+            row(sb, C + "   \u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255D\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2551 \u2588\u2557 \u2588\u2588\u2551\u2588\u2588\u2551     " + JCrawl.DIM + "v" + JCrawl.VERSION + JCrawl.RESET);
+            row(sb, C + "    \u255A\u2550\u255D \u255A\u2550\u2550\u2550\u2550\u2550\u255D\u255A\u2550\u255D  \u255A\u2550\u255D\u255A\u2550\u255D  \u255A\u2550\u255D \u255A\u2550\u2550\u255D\u255A\u2550\u2550\u255D \u255A\u2550\u2550\u2550\u2550\u2550\u2550\u255D" + JCrawl.RESET);
+        }
 
         // Separator
         separator(sb);
@@ -139,11 +161,11 @@ class TuiDashboard {
         String statusDot;
         String statusText;
         switch (status) {
-            case CRAWLING: statusDot = JCrawl.GREEN + "\u25CF" + JCrawl.RESET; statusText = "CRAWLING"; break;
-            case PAUSED:   statusDot = JCrawl.YELLOW + "\u25CF" + JCrawl.RESET; statusText = "PAUSED"; break;
-            case ERROR:    statusDot = JCrawl.RED + "\u25CF" + JCrawl.RESET; statusText = "ERROR"; break;
-            case DONE:     statusDot = JCrawl.BLUE + "\u25CF" + JCrawl.RESET; statusText = "DONE"; break;
-            default:       statusDot = "\u25CF"; statusText = "UNKNOWN"; break;
+            case CRAWLING: statusDot = JCrawl.GREEN + STATUS_DOT + JCrawl.RESET; statusText = "CRAWLING"; break;
+            case PAUSED:   statusDot = JCrawl.YELLOW + STATUS_DOT + JCrawl.RESET; statusText = "PAUSED"; break;
+            case ERROR:    statusDot = JCrawl.RED + STATUS_DOT + JCrawl.RESET; statusText = "ERROR"; break;
+            case DONE:     statusDot = JCrawl.BLUE + STATUS_DOT + JCrawl.RESET; statusText = "DONE"; break;
+            default:       statusDot = STATUS_DOT; statusText = "UNKNOWN"; break;
         }
         String elapsed = stats.getElapsedTime();
         row(sb, "  " + JCrawl.DIM + "Status: " + JCrawl.RESET + statusDot + " " + JCrawl.BOLD + statusText
@@ -226,7 +248,7 @@ class TuiDashboard {
                 + JCrawl.DIM + "[S]" + JCrawl.RESET + "ave state");
 
         // Bottom border
-        sb.append(JCrawl.CYAN).append("  \u255A").append("\u2550".repeat(WIDTH)).append("\u255D").append(JCrawl.RESET).append('\n');
+        sb.append(JCrawl.CYAN).append("  ").append(BOX_BL).append(BOX_H.repeat(WIDTH)).append(BOX_BR).append(JCrawl.RESET).append('\n');
 
         out.print(sb);
         out.flush();
@@ -239,7 +261,7 @@ class TuiDashboard {
         pct = Math.min(1.0, pct);
         int filled = (int) (pct * barWidth);
         int empty = barWidth - filled;
-        String bar = JCrawl.GREEN + "\u2588".repeat(filled) + JCrawl.DIM + "\u2591".repeat(empty) + JCrawl.RESET;
+        String bar = JCrawl.GREEN + BAR_FILLED.repeat(filled) + JCrawl.DIM + BAR_EMPTY.repeat(empty) + JCrawl.RESET;
         return String.format("%-7s%s %d/%d", label, bar, done, total);
     }
 
@@ -251,26 +273,26 @@ class TuiDashboard {
         switch (e.level) {
             case SUCCESS:
                 return "  " + JCrawl.DIM + time + JCrawl.RESET + "  "
-                        + JCrawl.GREEN + "\u2713 " + JCrawl.RESET + padRight(path, 44)
+                        + JCrawl.GREEN + ICON_SUCCESS + JCrawl.RESET + padRight(path, 44)
                         + JCrawl.DIM + rightAlign(msg, 18) + JCrawl.RESET;
             case ERROR:
                 return "  " + JCrawl.DIM + time + JCrawl.RESET + "  "
-                        + JCrawl.RED + "\u2717 " + padRight(path, 44)
+                        + JCrawl.RED + ICON_ERROR + padRight(path, 44)
                         + rightAlign(msg, 18) + JCrawl.RESET;
             case WARN:
                 return "  " + JCrawl.DIM + time + JCrawl.RESET + "  "
-                        + JCrawl.YELLOW + "\u21BB " + padRight(path, 44)
+                        + JCrawl.YELLOW + ICON_WARN + padRight(path, 44)
                         + rightAlign(msg, 18) + JCrawl.RESET;
             case INFO:
                 return "  " + JCrawl.DIM + time + JCrawl.RESET + "  "
-                        + JCrawl.CYAN + "\u2022 " + msg + JCrawl.RESET;
+                        + JCrawl.CYAN + ICON_INFO + msg + JCrawl.RESET;
             case REDIRECT:
                 return "  " + JCrawl.DIM + time + JCrawl.RESET + "  "
-                        + JCrawl.CYAN + "\u2192 " + padRight(path, 44)
+                        + JCrawl.CYAN + ICON_REDIRECT + padRight(path, 44)
                         + rightAlign(msg, 18) + JCrawl.RESET;
             case RETRY:
                 return "  " + JCrawl.DIM + time + JCrawl.RESET + "  "
-                        + JCrawl.YELLOW + "\u21BB " + padRight(path, 44)
+                        + JCrawl.YELLOW + ICON_WARN + padRight(path, 44)
                         + rightAlign(msg, 18) + JCrawl.RESET;
             default:
                 return "  " + time + "  " + path + "  " + msg;
@@ -278,20 +300,21 @@ class TuiDashboard {
     }
 
     private void row(StringBuilder sb, String content) {
-        sb.append(JCrawl.CYAN).append("  \u2551").append(JCrawl.RESET);
+        sb.append(JCrawl.CYAN).append("  ").append(BOX_V).append(JCrawl.RESET);
         sb.append(CLEAR_LINE);
         // Content is rendered with ANSI codes, so we can't accurately pad —
         // just print it and close the right border on the next-ish column
         sb.append(content);
         // Jump to column WIDTH+4 for the right border
         sb.append(CSI).append(WIDTH + 4).append('G');
-        sb.append(JCrawl.CYAN).append("\u2551").append(JCrawl.RESET);
+        sb.append(JCrawl.CYAN).append(BOX_V).append(JCrawl.RESET);
         sb.append('\n');
     }
 
     private void separator(StringBuilder sb) {
-        sb.append(JCrawl.CYAN).append("  \u2560").append("\u2550".repeat(WIDTH)).append("\u2563").append(JCrawl.RESET).append('\n');
+        sb.append(JCrawl.CYAN).append("  ").append(BOX_SL).append(BOX_H.repeat(WIDTH)).append(BOX_SR).append(JCrawl.RESET).append('\n');
     }
+
 
     static String truncate(String s, int maxLen) {
         if (s == null) return "";
